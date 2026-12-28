@@ -31,7 +31,7 @@ albedo_color = Color(1, 0.9612081, 0.6924771, 1)
 [node name="Airport" type="Node3D" unique_id=743839492]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1501439838]
-transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 12, 18)
+transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0, 55, 40)
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1344076775]
 mesh = SubResource("PlaneMesh_vvhn3")
