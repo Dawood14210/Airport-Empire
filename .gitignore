@@ -1,0 +1,31 @@
+# Godot 4 — generated/editor data
+.godot/
+.import/
+
+# Exported builds and packages
+/export.cfg
+/export_presets.cfg
+*.apk
+*.aab
+*.ipa
+*.exe
+*.app
+*.pck
+*.zip
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# IDE / editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Local environment files
+.env
+.env.*
+!.env.example
