@@ -13,6 +13,11 @@ albedo_color = Color(0.18940033, 0.1948902, 0.203125, 1)
 size = Vector3(12, 0.2, 70)
 
 [sub_resource type="Environment" id="Environment_vvhn3"]
+background_mode = 1
+background_color = Color(0.53, 0.75, 0.92, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vvhn3"]
 
