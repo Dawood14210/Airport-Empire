@@ -12,6 +12,8 @@ albedo_color = Color(0.18940033, 0.1948902, 0.203125, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_rqxs2"]
 size = Vector3(12, 0.2, 70)
 
+[sub_resource type="Environment" id="Environment_vvhn3"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vvhn3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05dsy"]
@@ -45,40 +47,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 material_override = SubResource("StandardMaterial3D_rqxs2")
 mesh = SubResource("BoxMesh_rqxs2")
 
-[node name="RunwayMarkings" type="MeshInstance3D" parent="." unique_id=1891108774]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=350964079]
+environment = SubResource("Environment_vvhn3")
+
+[node name="Markings" type="Node3D" parent="." unique_id=1349862886]
+
+[node name="RunwayMarkings5" type="MeshInstance3D" parent="Markings" unique_id=246053008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 7)
+material_override = SubResource("StandardMaterial3D_vvhn3")
+mesh = SubResource("BoxMesh_vvhn3")
+
+[node name="RunwayMarkings" type="MeshInstance3D" parent="Markings" unique_id=1891108774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -25)
 material_override = SubResource("StandardMaterial3D_vvhn3")
 mesh = SubResource("BoxMesh_vvhn3")
 surface_material_override/0 = SubResource("StandardMaterial3D_04ts0")
 
-[node name="RunwayMarkings2" type="MeshInstance3D" parent="." unique_id=290568214]
+[node name="RunwayMarkings2" type="MeshInstance3D" parent="Markings" unique_id=290568214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -17)
 material_override = SubResource("StandardMaterial3D_vvhn3")
 mesh = SubResource("BoxMesh_vvhn3")
 surface_material_override/0 = SubResource("StandardMaterial3D_04ts0")
 
-[node name="RunwayMarkings3" type="MeshInstance3D" parent="." unique_id=911202763]
+[node name="RunwayMarkings3" type="MeshInstance3D" parent="Markings" unique_id=911202763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -9)
 material_override = SubResource("StandardMaterial3D_vvhn3")
 mesh = SubResource("BoxMesh_vvhn3")
 
-[node name="RunwayMarkings4" type="MeshInstance3D" parent="." unique_id=95578150]
+[node name="RunwayMarkings4" type="MeshInstance3D" parent="Markings" unique_id=95578150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -1)
 material_override = SubResource("StandardMaterial3D_vvhn3")
 mesh = SubResource("BoxMesh_vvhn3")
 
-[node name="RunwayMarkings5" type="MeshInstance3D" parent="." unique_id=246053008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 7)
-material_override = SubResource("StandardMaterial3D_vvhn3")
-mesh = SubResource("BoxMesh_vvhn3")
-
-[node name="RunwayMarkings6" type="MeshInstance3D" parent="." unique_id=774950369]
+[node name="RunwayMarkings6" type="MeshInstance3D" parent="Markings" unique_id=774950369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 15)
 material_override = SubResource("StandardMaterial3D_vvhn3")
 mesh = SubResource("BoxMesh_vvhn3")
 surface_material_override/0 = SubResource("StandardMaterial3D_68yw4")
 
-[node name="RunwayMarkings7" type="MeshInstance3D" parent="." unique_id=672059679]
+[node name="RunwayMarkings7" type="MeshInstance3D" parent="Markings" unique_id=672059679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 23)
 material_override = SubResource("StandardMaterial3D_vvhn3")
 mesh = SubResource("BoxMesh_vvhn3")
