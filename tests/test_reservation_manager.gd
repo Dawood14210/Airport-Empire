@@ -336,7 +336,8 @@ func _case_failures_do_not_mutate_state() -> void:
 	var runway_before: String = String(manager.runway_owner())
 	var first_gate_before: int = manager.gate_of(&"FL001")
 	var second_gate_before: int = manager.gate_of(&"FL002")
-	var signals_before: int = _total_signal_count()
+	var success_signals_before: int = _success_signal_count()
+	var rejections_before: int = _rejection_count()
 
 	# Every call below must fail and must leave the airport exactly as it was.
 	manager.reserve_gate(&"FL003", 0)
@@ -362,7 +363,14 @@ func _case_failures_do_not_mutate_state() -> void:
 	_check_equal(String(manager.runway_owner()), runway_before, "runway ownership unchanged")
 	_check_equal(manager.gate_of(&"FL001"), first_gate_before, "FL001 keep its gate")
 	_check_equal(manager.gate_of(&"FL002"), second_gate_before, "FL002 keeps its gate")
-	_check_equal(_total_signal_count(), signals_before, "failures emit no success signals")
+	_check_equal(
+		_success_signal_count(), success_signals_before, "failures emit no success signal"
+	)
+	_check_equal(
+		_rejection_count() - rejections_before,
+		18,
+		"each of the 18 failing calls emitted one rejection"
+	)
 
 
 func _case_randomized_invariants() -> void:
@@ -543,11 +551,19 @@ func _last_rejection() -> Dictionary:
 	return _rejected_events[_rejected_events.size() - 1]
 
 
-func _total_signal_count() -> int:
+# Successful reservations and releases only; rejections are counted separately.
+func _success_signal_count() -> int:
 	return (
 		_gate_reserved_events.size()
 		+ _gate_released_events.size()
 		+ _runway_reserved_events.size()
 		+ _runway_released_events.size()
-		+ _rejected_events.size()
 	)
+
+
+func _rejection_count() -> int:
+	return _rejected_events.size()
+
+
+func _total_signal_count() -> int:
+	return _success_signal_count() + _rejection_count()
