@@ -1,6 +1,6 @@
 # M2 Architecture — Airport Management (planning document)
 
-Status: **planning only**. No M2 code exists yet in `m1-movement` or in this branch. Nothing in this file is a promise to build; it is a design to review and approve first.
+Status: **approved for implementation ("do m2")**. Implemented in `scripts/simulation/airport_simulation.gd`, `scripts/m2_airport_view.gd`, `scenes/airport_m2.tscn`, and `tests/test_airport_simulation.gd`. Open questions in section 8 were resolved with the recommended answers. The code has not yet been run in Godot 4.8.
 
 Base: branch `m1-movement`, commit `c53a6e4`.
 Related rules: `ARCHITECTURE.md`.

@@ -43,4 +43,18 @@ The exact Godot minor version will be pinned in the project before implementatio
 
 ## Current status
 
-**Planning / repository setup.** The game project files and the first playable loop have not yet been implemented.
+**M2 (airport management) implemented, not yet run in Godot.** See `docs/M2_ARCHITECTURE.md`.
+
+- `scripts/simulation/airport_simulation.gd` — flight flow rules (requests, gates, runway holds, turnaround). Pure simulation, no nodes.
+- `scripts/m2_airport_view.gd` + `scenes/airport_m2.tscn` — two-gate presentation that spawns one aircraft per flight. Run this scene to see the M2 demo; it prints `M2 demo complete` when the demo flights finish.
+- `tests/test_airport_simulation.gd` — headless rule tests.
+- The M1 demo (`scenes/Airport.tscn`, `scripts/flight_controller.gd`) is unchanged.
+
+Run the tests from the project root with Godot 4.8:
+
+```sh
+godot --headless --path . --script tests/test_airport_simulation.gd
+godot --headless --path . --script tests/test_reservation_manager.gd
+```
+
+Not yet verified: the M2 tests and scene have not been run in Godot 4.8. Android testing is still pending.
